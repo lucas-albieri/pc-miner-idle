@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { DESK, PC_RETRO, MONITOR_CHART, FLOOR, LIVING } from '../assets/assets';
 
 // Sala em grade, maior que a tela: câmera move com WASD ou arrastando.
 // Assets aprovados pelo Lucas em 2026-12-30: mesa, gabinete retrô (spritesheet,
@@ -17,15 +18,16 @@ export class RoomScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image('desk', 'assets/desk.png');
-    this.load.image('floor', 'assets/floor.png');
-    this.load.spritesheet('pc-retro', 'assets/pc-retro.png', {
-      frameWidth: 532,
-      frameHeight: 429,
+    this.load.image('desk', DESK);
+    this.load.image('floor', FLOOR);
+    this.load.image('living', LIVING);
+    this.load.spritesheet('pc-retro', PC_RETRO, {
+      frameWidth: 266,
+      frameHeight: 214,
     });
-    this.load.spritesheet('monitor-chart', 'assets/monitor-chart.png', {
-      frameWidth: 570,
-      frameHeight: 616,
+    this.load.spritesheet('monitor-chart', MONITOR_CHART, {
+      frameWidth: 285,
+      frameHeight: 308,
     });
   }
 
@@ -55,26 +57,38 @@ export class RoomScene extends Phaser.Scene {
 
     // Layout da referência: fileiras de mesas lado a lado, área livre à esquerda.
     // Primeira mesa tem o PC inicial; as outras esperam compra (vazias por enquanto).
-    const rug = this.add.graphics();
-    rug.fillStyle(0x3b5bdb, 0.85);
-    rug.fillEllipse(4 * TILE, 8 * TILE, 340, 220);
-    rug.lineStyle(6, 0x2f4bb3, 1);
-    rug.strokeEllipse(4 * TILE, 8 * TILE, 340, 220);
+
+    const living = this.add.image(4.2 * TILE, 8 * TILE, 'living');
+    living.setDisplaySize(430, 430 * (508 / 640));
 
     let pc!: Phaser.GameObjects.Sprite;
-    const deskW = 300;
+    const deskW = 270;
     for (let row = 0; row < 3; row++) {
       for (let col = 0; col < 4; col++) {
-        const dx = (9 + col * 4.6) * TILE;
-        const dy = (4 + row * 4.2) * TILE;
+        const dx = (9 + col * 4.3) * TILE;
+        const dy = (4 + row * 3.9) * TILE;
+        if (!(row === 0 && col === 0)) {
+          // Slot vazio: contorno tracejado + preço (mesa ainda não comprada)
+          const slot = this.add.graphics();
+          slot.lineStyle(3, 0xffffff, 0.35);
+          slot.strokeRoundedRect(dx - 125, dy - 62, 250, 150, 12);
+          this.add
+            .text(dx, dy + 6, '🪙 100', { fontSize: '26px', color: '#ffffff' })
+            .setOrigin(0.5)
+            .setAlpha(0.55);
+          continue;
+        }
+        const shadow = this.add.graphics();
+        shadow.fillStyle(0x000000, 0.18);
+        shadow.fillEllipse(dx, dy + 78, 240, 42);
         const desk = this.add.image(dx, dy, 'desk').setOrigin(0.5, 0.5);
-        desk.setDisplaySize(deskW, deskW * (891 / 1306));
+        desk.setDisplaySize(deskW, deskW * (354 / 520));
         if (row === 0 && col === 0) {
           const monitor = this.add.sprite(dx - 55, dy - 72, 'monitor-chart');
-          monitor.setDisplaySize(135, 135 * (616 / 570));
+          monitor.setDisplaySize(125, 125 * (308 / 285));
           monitor.play('monitor-chart-anim');
           pc = this.add.sprite(dx + 78, dy - 62, 'pc-retro');
-          pc.setDisplaySize(150, 150 * (429 / 532));
+          pc.setDisplaySize(145, 145 * (214 / 266));
           pc.play('pc-retro-blink');
         }
       }
