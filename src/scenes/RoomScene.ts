@@ -31,7 +31,7 @@ export class RoomScene extends Phaser.Scene {
 
   create() {
     // Chão de madeira (textura) + parede do fundo
-    this.add.tileSprite(0, 0, COLS * TILE, ROWS * TILE, 'floor').setOrigin(0, 0).setTileScale(0.5, 0.5);
+    this.add.tileSprite(0, 0, COLS * TILE, ROWS * TILE, 'floor').setOrigin(0, 0).setTileScale(0.25, 0.25);
     const wall = this.add.graphics();
     wall.fillStyle(0x8a9478, 1);
     wall.fillRect(0, -140, COLS * TILE, 140);
@@ -53,19 +53,34 @@ export class RoomScene extends Phaser.Scene {
       repeat: -1,
     });
 
-    // Primeira estação: mesa + PC (protagonista) + monitor
-    const deskX = 8 * TILE;
-    const deskY = 6 * TILE;
-    const desk = this.add.image(deskX, deskY, 'desk').setOrigin(0.5, 0.5);
-    desk.setDisplaySize(380, 380 * (891 / 1306));
+    // Layout da referência: fileiras de mesas lado a lado, área livre à esquerda.
+    // Primeira mesa tem o PC inicial; as outras esperam compra (vazias por enquanto).
+    const rug = this.add.graphics();
+    rug.fillStyle(0x3b5bdb, 0.85);
+    rug.fillEllipse(4 * TILE, 8 * TILE, 340, 220);
+    rug.lineStyle(6, 0x2f4bb3, 1);
+    rug.strokeEllipse(4 * TILE, 8 * TILE, 340, 220);
 
-    const monitor = this.add.sprite(deskX - 70, deskY - 95, 'monitor-chart');
-    monitor.setDisplaySize(170, 170 * (616 / 570));
-    monitor.play('monitor-chart-anim');
-
-    const pc = this.add.sprite(deskX + 95, deskY - 80, 'pc-retro');
-    pc.setDisplaySize(185, 185 * (429 / 532));
-    pc.play('pc-retro-blink');
+    let pc!: Phaser.GameObjects.Sprite;
+    const deskW = 300;
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 4; col++) {
+        const dx = (9 + col * 4.6) * TILE;
+        const dy = (4 + row * 4.2) * TILE;
+        const desk = this.add.image(dx, dy, 'desk').setOrigin(0.5, 0.5);
+        desk.setDisplaySize(deskW, deskW * (891 / 1306));
+        if (row === 0 && col === 0) {
+          const monitor = this.add.sprite(dx - 55, dy - 72, 'monitor-chart');
+          monitor.setDisplaySize(135, 135 * (616 / 570));
+          monitor.play('monitor-chart-anim');
+          pc = this.add.sprite(dx + 78, dy - 62, 'pc-retro');
+          pc.setDisplaySize(150, 150 * (429 / 532));
+          pc.play('pc-retro-blink');
+        }
+      }
+    }
+    const deskX = 9 * TILE;
+    const deskY = 4 * TILE;
 
     // Tick de mineração: moeda sobe do PC a cada segundo
     this.time.addEvent({
@@ -90,7 +105,8 @@ export class RoomScene extends Phaser.Scene {
 
     const cam = this.cameras.main;
     cam.setBounds(-200, -200, COLS * TILE + 400, ROWS * TILE + 400);
-    cam.centerOn(deskX, deskY);
+    cam.setZoom(0.62);
+    cam.centerOn(12 * TILE, 8 * TILE);
 
     this.cursors = this.input.keyboard!.addKeys('W,A,S,D') as Record<
       string,
