@@ -141,15 +141,15 @@ export class RoomScene extends Phaser.Scene {
         return;
       }
 
-      const monitor = this.add.sprite(x - 62, y - 78, 'monitor-chart');
+      const monitor = this.add.sprite(x - 62, y - 26, 'monitor-chart').setOrigin(0.5, 1);
       monitor.setDisplaySize(135, 135 * (362 / 285));
       monitor.play('monitor-chart-anim');
-      const pc = this.add.sprite(x + 82, y - 72, 'pc-retro');
+      const pc = this.add.sprite(x + 82, y - 26, 'pc-retro').setOrigin(0.5, 1);
       pc.setDisplaySize(118, 118 * (489 / 285));
       pc.play('pc-retro-blink');
       const level = Object.values(desk.pc.parts).reduce((a, b) => a + b, 0);
       const badge = this.add
-        .text(x + 78, y - 135, `Lv ${level}`, { fontSize: '20px', color: '#ffffff', backgroundColor: '#1b2340' })
+        .text(x + 82, y - 245, `Lv ${level}`, { fontSize: '20px', color: '#ffffff', backgroundColor: '#1b2340' })
         .setOrigin(0.5).setPadding(6, 2, 6, 2);
       this.deskLayer.add([monitor, pc, badge]);
     });
