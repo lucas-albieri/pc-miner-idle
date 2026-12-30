@@ -7,11 +7,11 @@ export function renderHud() {
         <div class="flex justify-between"><span>🔋 Battery</span><span>100%</span></div>
         <div class="h-3 rounded bg-black/40 mt-1"><div class="h-3 rounded bg-green-400" style="width:100%"></div></div>
       </div>
-      <div class="flex justify-between"><span>My power</span><strong>0 Gh/s</strong></div>
+      <div class="flex justify-between"><span>My power</span><strong id="power">0 Gh/s</strong></div>
       <div class="flex justify-between"><span>Network power</span><strong class="text-green-400">—</strong></div>
       <div class="flex justify-between"><span>Block reward</span><strong class="text-pink-400">= 0</strong></div>
       <hr class="border-white/10" />
-      <p class="text-white/60">Quests diárias entram na fase 3.</p>
+      <p class="text-white/60">Clique num slot pra comprar a mesa, na mesa pra comprar o PC e no PC pra upar as peças.</p>
       <p class="text-white/60">Mova a câmera com WASD ou arrastando o mouse.</p>
     </div>`;
 
