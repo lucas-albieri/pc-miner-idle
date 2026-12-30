@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-panel: #1b2340;
+  --color-panel-2: #232d52;
+  --color-accent: #22d3ee;
+  --color-gold: #facc15;
+}
+
+html, body { height: 100%; margin: 0; background: #0b1023; }
+#app { display: flex; height: 100vh; }
+#hud-left { width: 280px; background: var(--color-panel); color: #e5e7eb; padding: 16px; }
+#game-wrap { flex: 1; display: flex; flex-direction: column; }
+#hud-top { height: 64px; background: var(--color-panel); color: #e5e7eb; display: flex; align-items: center; gap: 16px; padding: 0 16px; }
+#game { flex: 1; }
+#game canvas { display: block; }
