@@ -18,26 +18,27 @@ export class RoomScene extends Phaser.Scene {
 
   preload() {
     this.load.image('desk', 'assets/desk.png');
+    this.load.image('floor', 'assets/floor.png');
     this.load.spritesheet('pc-retro', 'assets/pc-retro.png', {
-      frameWidth: 512,
-      frameHeight: 588,
+      frameWidth: 532,
+      frameHeight: 429,
     });
     this.load.spritesheet('monitor-chart', 'assets/monitor-chart.png', {
-      frameWidth: 572,
-      frameHeight: 688,
+      frameWidth: 570,
+      frameHeight: 616,
     });
   }
 
   create() {
-    const g = this.add.graphics();
-    for (let y = 0; y < ROWS; y++) {
-      for (let x = 0; x < COLS; x++) {
-        g.fillStyle((x + y) % 2 === 0 ? 0x9a6b46 : 0x8f6240, 1);
-        g.fillRect(x * TILE, y * TILE, TILE, TILE);
-      }
-    }
-    g.lineStyle(4, 0x5b4632, 1);
-    g.strokeRect(0, 0, COLS * TILE, ROWS * TILE);
+    // Chão de madeira (textura) + parede do fundo
+    this.add.tileSprite(0, 0, COLS * TILE, ROWS * TILE, 'floor').setOrigin(0, 0).setTileScale(0.5, 0.5);
+    const wall = this.add.graphics();
+    wall.fillStyle(0x8a9478, 1);
+    wall.fillRect(0, -140, COLS * TILE, 140);
+    wall.fillStyle(0x6f7a5e, 1);
+    wall.fillRect(0, -12, COLS * TILE, 12);
+    wall.lineStyle(4, 0x5b4632, 1);
+    wall.strokeRect(0, -140, COLS * TILE, ROWS * TILE + 140);
 
     this.anims.create({
       key: 'pc-retro-blink',
@@ -56,14 +57,14 @@ export class RoomScene extends Phaser.Scene {
     const deskX = 8 * TILE;
     const deskY = 6 * TILE;
     const desk = this.add.image(deskX, deskY, 'desk').setOrigin(0.5, 0.5);
-    desk.setDisplaySize(340, 340 * (839 / 1171));
+    desk.setDisplaySize(380, 380 * (891 / 1306));
 
     const monitor = this.add.sprite(deskX - 70, deskY - 95, 'monitor-chart');
-    monitor.setDisplaySize(150, 150 * (688 / 572));
+    monitor.setDisplaySize(170, 170 * (616 / 570));
     monitor.play('monitor-chart-anim');
 
     const pc = this.add.sprite(deskX + 95, deskY - 80, 'pc-retro');
-    pc.setDisplaySize(150, 150 * (588 / 512));
+    pc.setDisplaySize(185, 185 * (429 / 532));
     pc.play('pc-retro-blink');
 
     // Tick de mineração: moeda sobe do PC a cada segundo
