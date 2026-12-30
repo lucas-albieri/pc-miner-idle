@@ -24,8 +24,8 @@ export class RoomScene extends Phaser.Scene {
     this.load.image('desk', DESK);
     this.load.image('floor', FLOOR);
     this.load.image('living', LIVING);
-    this.load.spritesheet('pc-retro', PC_RETRO, { frameWidth: 266, frameHeight: 214 });
-    this.load.spritesheet('monitor-chart', MONITOR_CHART, { frameWidth: 285, frameHeight: 308 });
+    this.load.spritesheet('pc-retro', PC_RETRO, { frameWidth: 285, frameHeight: 489 });
+    this.load.spritesheet('monitor-chart', MONITOR_CHART, { frameWidth: 285, frameHeight: 362 });
   }
 
   create() {
@@ -130,7 +130,7 @@ export class RoomScene extends Phaser.Scene {
       shadow.fillStyle(0x000000, 0.18);
       shadow.fillEllipse(x, y + 78, 240, 42);
       const deskImg = this.add.image(x, y, 'desk');
-      deskImg.setDisplaySize(270, 270 * (354 / 520));
+      deskImg.setDisplaySize(300, 300 * (281 / 520));
       this.deskLayer.add([shadow, deskImg]);
 
       if (!desk.pc) {
@@ -141,11 +141,11 @@ export class RoomScene extends Phaser.Scene {
         return;
       }
 
-      const monitor = this.add.sprite(x - 55, y - 72, 'monitor-chart');
-      monitor.setDisplaySize(125, 125 * (308 / 285));
+      const monitor = this.add.sprite(x - 62, y - 78, 'monitor-chart');
+      monitor.setDisplaySize(135, 135 * (362 / 285));
       monitor.play('monitor-chart-anim');
-      const pc = this.add.sprite(x + 78, y - 62, 'pc-retro');
-      pc.setDisplaySize(145, 145 * (214 / 266));
+      const pc = this.add.sprite(x + 82, y - 72, 'pc-retro');
+      pc.setDisplaySize(118, 118 * (489 / 285));
       pc.play('pc-retro-blink');
       const level = Object.values(desk.pc.parts).reduce((a, b) => a + b, 0);
       const badge = this.add
